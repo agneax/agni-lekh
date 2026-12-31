@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Agni Lekh
+GenericName=Word Processor
+Comment=Agni Lekh by AgneaxOS — Write and design documents; open and save Word files
+Exec=agni-lekh %F
+TryExec=agni-lekh
+Icon=os.agneax.agnilekh
+Terminal=false
+StartupNotify=true
+StartupWMClass=os.agneax.agnilekh
+Categories=Office;WordProcessor;
+Keywords=agni;lekh;agneax;word;processor;document;docx;writer;text;letter;report;
+MimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.ms-word.document.macroEnabled.12;application/vnd.openxmlformats-officedocument.wordprocessingml.template;application/vnd.ms-word.template.macroEnabled.12;application/msword;application/msword-template;application/vnd.oasis.opendocument.text;application/rtf;text/rtf;text/markdown;text/x-tex;text/html;

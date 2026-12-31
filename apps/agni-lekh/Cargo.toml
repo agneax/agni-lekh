@@ -1,0 +1,70 @@
+[package]
+name = "agni-lekh"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+default-run = "agni-lekh"
+description = "Agni Lekh by AgneaxOS — native word processor"
+
+[[bin]]
+name = "agni-lekh"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+agnilekh-doc = { workspace = true }
+agnilekh-engine = { workspace = true }
+agnilekh-proof = { workspace = true }
+# Fonts the user added (#582) load from the settings folder at start-up.
+agnilekh-fonts = { workspace = true }
+agnilekh-ui-egui = { workspace = true }
+# The clipboard's PNG decoder.
+agnilekh-geom = { workspace = true, features = ["image"] }
+# The control key file's location (shared with the MCP bridge).
+agnilekh-control-key = { workspace = true }
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit", "clipboard", "wayland", "x11", "links"] }
+egui = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+# The nightly launch profile's refusal dialog (a native message box, like the app's other OS errors).
+rfd = { workspace = true }
+thiserror = { workspace = true }
+# The suite's shared libraries: the runtime hooks (`ui`, `ui-app`), file dialogs, the control
+# channel's arguments, the GPU choice, printing, settings and window placement, the OS appearance
+# reader and the system clipboard.
+craft = { workspace = true, features = [
+    "ui",
+    "ui-app",
+    "dialogs",
+    "automation",
+    "automation-agents",
+    "gpu-startup",
+    "print",
+    "settings",
+    "window",
+    "platform-appearance",
+    "platform-clipboard-system",
+] }
+craft-nightly = { workspace = true }
+
+[dev-dependencies]
+# Temporary settings folders for the `prefs` tests.
+tempfile = "3"
+# The frame driver of the `smoke` test.
+craft = { workspace = true, features = ["ui-testing"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Retain X11 fallback; draw Wayland client-side controls without bundled title fonts.
+winit = { version = "0.30", default-features = false, features = ["x11", "wayland-csd-adwaita-notitle"] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+# Check that the libraries winit's X11 backend opens are installed before choosing XWayland (see
+# `x11_libraries` in main.rs). Both are already in the build through winit's `x11` feature, at
+# these versions and with this feature.
+x11-dl = "2.21"
+xkbcommon-dl = { version = "0.4.2", features = ["x11"] }
+# Publish document selections to the X11/Wayland PRIMARY selection (#6473).
+arboard = { workspace = true }
