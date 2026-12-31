@@ -4,10 +4,32 @@
 
 ---
 
+## Screenshots & Walkthrough Video
+
+> **Walkthrough Video**: [Watch `agni-lekh-walkthrough.mp4`](docs/media/agni-lekh-walkthrough.mp4)
+
+| Home & Quick Guide (System Theme) | File -> New (15 Daily-Life Templates) |
+|---|---|
+| ![Home & Quick Guide](docs/media/screenshots/01_home_system.png) | ![15 Daily-Life Templates](docs/media/screenshots/02_file_new_templates.png) |
+
+| Options -> General (System Theme & Accent) | Invoice Template |
+|---|---|
+| ![Options General](docs/media/screenshots/03_options_settings.png) | ![Invoice Template](docs/media/screenshots/04_invoice_template.png) |
+
+| Dark Mode + Saffron Accent | Focus Mode |
+|---|---|
+| ![Dark Mode + Saffron](docs/media/screenshots/05_dark_saffron.png) | ![Focus Mode](docs/media/screenshots/06_focus_mode.png) |
+
+| About Agni Lekh v1.0.0 |
+|---|
+| ![About Agni Lekh v1.0.0](docs/media/screenshots/07_about_1_0_0.png) |
+
+---
+
 ## 1. Key Features
 
 - **Complete Ribbon Interface**:
-  - **File (Backstage)**: Create blank documents or use templates (Letter, Resume, Report), open recent files, view document info, export to PDF/formats, print, and configure settings in **Options**.
+  - **File (Backstage)**: Create blank documents or choose from 14 daily-life templates (Quick Guide, Formal Letter, Modern Résumé, Project Report, Invoice, Meeting Notes, Leave Application, Project Proposal, Study Notes, Daily Planner, Monthly Budget, Recipe Card, Certificate, Workshop Agenda), open recent files, view document info, export to PDF/formats, print, and configure settings in **Options**.
   - **Home**: Clipboard (Cut, Copy, Paste, Format Painter), Font family & size, Bold, Italic, Underline, Strikethrough, Subscript/Superscript, Text Highlight, Font Color, Paragraph alignment, Bullets & Numbering, Line spacing, Styles gallery, and Find & Replace.
   - **Insert**: Cover pages, Blank pages, Page breaks, Tables (custom rows/columns), Pictures, Shapes, Icons, Charts, Links, Bookmarks, Cross-references, Headers & Footers, Page Numbers, Text Boxes, Equations, and Symbols.
   - **Draw**: Freehand pen/highlighter tools and Clear Formatting.
