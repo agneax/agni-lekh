@@ -192,6 +192,9 @@ impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         self.ui_pass(ui, Some(frame));
     }
+    fn clear_color(&self, _visuals: &egui::Visuals) -> [f32; 4] {
+        egui::Rgba::TRANSPARENT.to_array()
+    }
     fn on_exit(&mut self) {
         self.finish();
     }
@@ -817,6 +820,10 @@ fn main() -> eframe::Result {
             .with_title_shown(false),
         ..Default::default()
     };
+    #[cfg(target_os = "linux")]
+    {
+        options.viewport = options.viewport.with_decorations(false).with_transparent(true);
+    }
     if let Some(icon) = app_icon() {
         options.viewport = options.viewport.with_icon(icon);
     }

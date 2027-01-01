@@ -161,7 +161,17 @@ impl AgniLekhApp {
                     read_aloud::show(app, ui);
                 }
             });
-        let out = shell.show(ui, self);
+        let is_windowed = !ui.input(|i| i.viewport().maximized.unwrap_or(false) || i.viewport().fullscreen.unwrap_or(false));
+        let out = if is_windowed {
+            egui::Frame::NONE
+                .corner_radius(egui::CornerRadius::same(12))
+                .fill(ui.visuals().window_fill())
+                .stroke(egui::Stroke::new(1.0, ui.visuals().widgets.noninteractive.bg_stroke.color))
+                .show(ui, |ui| shell.show(ui, self))
+                .inner
+        } else {
+            shell.show(ui, self)
+        };
         // The output belongs to the window that drew it: another window swapped in mid-draw
         // must not take its flags.
         if stale(self) {
