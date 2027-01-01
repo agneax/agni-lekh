@@ -1,6 +1,6 @@
 # Agni Lekh by AgneaxOS
 
-**Agni Lekh** (version **1.0.2**) is a fast, native Linux word processor built in Rust for **AgneaxOS**. It is designed to give you a clean, familiar, and distraction-free writing experience with full offline privacy and native performance.
+**Agni Lekh** (version **1.0.3**) is a fast, native Linux word processor built in Rust for **AgneaxOS**. It is designed to give you a clean, familiar, and distraction-free writing experience with full offline privacy and native performance.
 
 ---
 
@@ -20,7 +20,7 @@
 |---|---|
 | ![Dark Mode + Saffron](docs/media/screenshots/05_dark_saffron.png) | ![Focus Mode](docs/media/screenshots/06_focus_mode.png) |
 
-| About Agni Lekh v1.0.2 |
+| About Agni Lekh v1.0.3 |
 |---|
 | ![About Agni Lekh](docs/media/screenshots/07_about_1_0_0.png) |
 
@@ -100,14 +100,14 @@ agni-lekh-cli commands
 
 ### Install the `.deb` package
 ```bash
-sudo apt install ./agni-lekh_1.0.2_amd64.deb
+sudo apt install ./agni-lekh_1.0.3_amd64.deb
 ```
 
 ### Build the `.deb` package from source
 ```bash
 ./packaging/linux/build-deb.sh
 ```
-This compiles `agni-lekh` and `agni-lekh-cli` in release mode and creates `agni-lekh_1.0.2_amd64.deb` in the parent directory.
+This compiles `agni-lekh` and `agni-lekh-cli` in release mode and creates `agni-lekh_1.0.3_amd64.deb` in the parent directory.
 
 ---
 

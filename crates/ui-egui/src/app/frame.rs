@@ -161,15 +161,23 @@ impl AgniLekhApp {
                     read_aloud::show(app, ui);
                 }
             });
-        let is_windowed = !ui.input(|i| i.viewport().maximized.unwrap_or(false) || i.viewport().fullscreen.unwrap_or(false));
+        let is_fullscreen = ui.input(|i| i.viewport().fullscreen.unwrap_or(false));
+        let is_maximized = ui.input(|i| i.viewport().maximized.unwrap_or(false));
+        let is_windowed = !is_fullscreen && !is_maximized;
+        let title = self.window_title();
         let out = if is_windowed {
             egui::Frame::NONE
                 .corner_radius(egui::CornerRadius::same(12))
                 .fill(ui.visuals().window_fill())
                 .stroke(egui::Stroke::new(1.0, ui.visuals().widgets.noninteractive.bg_stroke.color))
-                .show(ui, |ui| shell.show(ui, self))
+                .inner_margin(egui::Margin::same(4))
+                .show(ui, |ui| {
+                    paint_window_header(ui, &title, is_fullscreen, is_maximized);
+                    shell.show(ui, self)
+                })
                 .inner
         } else {
+            paint_window_header(ui, &title, is_fullscreen, is_maximized);
             shell.show(ui, self)
         };
         // The output belongs to the window that drew it: another window swapped in mid-draw
@@ -258,6 +266,91 @@ impl AgniLekhApp {
 /// WordCraft's tab and no referrer (#3733).
 #[cfg(any(target_arch = "wasm32", test))]
 const NEW_TAB_FEATURES: &str = "noopener,noreferrer";
+
+/// Draws a compact draggable window header with Minimize, Maximize/Restore, and Close buttons
+/// on Linux when client-side decorations are active.
+fn paint_window_header(ui: &mut egui::Ui, title: &str, is_fullscreen: bool, is_maximized: bool) {
+    if !cfg!(target_os = "linux") || is_fullscreen {
+        return;
+    }
+    let bar_h = 30.0;
+    let (bar_rect, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), bar_h), egui::Sense::hover());
+    let btn_w = 34.0;
+    let btn_h = 24.0;
+    let right_pad = 6.0;
+    let gap = 2.0;
+    let close_rect = egui::Rect::from_center_size(
+        egui::pos2(bar_rect.right() - right_pad - btn_w * 0.5, bar_rect.center().y),
+        egui::vec2(btn_w, btn_h),
+    );
+    let max_rect = egui::Rect::from_center_size(
+        egui::pos2(close_rect.left() - gap - btn_w * 0.5, bar_rect.center().y),
+        egui::vec2(btn_w, btn_h),
+    );
+    let min_rect = egui::Rect::from_center_size(
+        egui::pos2(max_rect.left() - gap - btn_w * 0.5, bar_rect.center().y),
+        egui::vec2(btn_w, btn_h),
+    );
+
+    let drag_rect = egui::Rect::from_min_max(bar_rect.min, egui::pos2(min_rect.left() - 4.0, bar_rect.max.y));
+    let drag_resp = ui.interact(drag_rect, ui.id().with("win_drag"), egui::Sense::click_and_drag());
+    if drag_resp.drag_started_by(egui::PointerButton::Primary) {
+        ui.ctx().send_viewport_cmd(egui::ViewportCommand::StartDrag);
+    }
+    if drag_resp.double_clicked() {
+        ui.ctx().send_viewport_cmd(egui::ViewportCommand::Maximized(!is_maximized));
+    }
+
+    let text_color = ui.visuals().text_color();
+    ui.painter().text(
+        bar_rect.center(),
+        egui::Align2::CENTER_CENTER,
+        title,
+        egui::FontId::proportional(13.0),
+        text_color,
+    );
+
+    paint_caption_btn(ui, min_rect, "win_min", false, |p, r, c| {
+        let y = r.center().y + 2.0;
+        p.line_segment([egui::pos2(r.center().x - 5.0, y), egui::pos2(r.center().x + 5.0, y)], egui::Stroke::new(1.4, c));
+    }, || ui.ctx().send_viewport_cmd(egui::ViewportCommand::Minimized(true)));
+
+    paint_caption_btn(ui, max_rect, "win_max", false, |p, r, c| {
+        let sq = egui::Rect::from_center_size(r.center(), egui::vec2(9.0, 9.0));
+        p.rect_stroke(sq, egui::CornerRadius::same(1), egui::Stroke::new(1.3, c), egui::StrokeKind::Inside);
+    }, || ui.ctx().send_viewport_cmd(egui::ViewportCommand::Maximized(!is_maximized)));
+
+    paint_caption_btn(ui, close_rect, "win_close", true, |p, r, c| {
+        let d = 4.5;
+        let center = r.center();
+        p.line_segment([egui::pos2(center.x - d, center.y - d), egui::pos2(center.x + d, center.y + d)], egui::Stroke::new(1.4, c));
+        p.line_segment([egui::pos2(center.x + d, center.y - d), egui::pos2(center.x - d, center.y + d)], egui::Stroke::new(1.4, c));
+    }, || ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close));
+}
+
+fn paint_caption_btn(
+    ui: &mut egui::Ui,
+    rect: egui::Rect,
+    id: &str,
+    is_close: bool,
+    draw_glyph: impl FnOnce(&egui::Painter, egui::Rect, egui::Color32),
+    on_click: impl FnOnce(),
+) {
+    let resp = ui.interact(rect, ui.id().with(id), egui::Sense::click());
+    if resp.hovered() {
+        let bg = if is_close {
+            egui::Color32::from_rgb(214, 58, 58)
+        } else {
+            ui.visuals().widgets.hovered.weak_bg_fill
+        };
+        ui.painter().rect_filled(rect, egui::CornerRadius::same(6), bg);
+    }
+    let fg = if resp.hovered() && is_close { egui::Color32::WHITE } else { ui.visuals().text_color() };
+    draw_glyph(ui.painter(), rect, fg);
+    if resp.clicked() {
+        on_click();
+    }
+}
 
 /// Open a followed link in a new tab. On the web, eframe's `open_url` calls `window.open` without
 /// `noopener`, so a page the document links to could navigate WordCraft's tab (#3733); the

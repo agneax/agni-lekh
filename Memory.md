@@ -1,9 +1,9 @@
 # Agni Lekh — Project Memory (`Memory.md`)
 
 **Last Updated**: 2027-01-01  
-**Version**: `1.0.2`  
+**Version**: `1.0.3`  
 **Repository**: https://github.com/agneax/agni-lekh  
-**Release**: https://github.com/agneax/agni-lekh/releases/tag/v1.0.2  
+**Release**: https://github.com/agneax/agni-lekh/releases/tag/v1.0.3  
 **Target Platform**: Native Linux `.deb` (`amd64`, Ubuntu 24.04 / AgneaxOS)
 
 ---
