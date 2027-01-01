@@ -96,16 +96,18 @@ jobs:
         run: |
           chmod +x packaging/linux/build-deb.sh
           ./packaging/linux/build-deb.sh
-          ls -lh ../agni-lekh_*.deb
-          (cd .. && sha256sum agni-lekh_*.deb > SHA256SUMS.txt)
+          mkdir -p dist
+          cp ../agni-lekh_*.deb dist/
+          (cd dist && sha256sum agni-lekh_*.deb > SHA256SUMS.txt)
+          ls -lh dist/
 
       - name: Upload .deb build artifact
         uses: actions/upload-artifact@v4
         with:
           name: agni-lekh-${{ needs.ci.outputs.version }}-amd64-deb
           path: |
-            ../agni-lekh_*.deb
-            ../SHA256SUMS.txt
+            dist/agni-lekh_*.deb
+            dist/SHA256SUMS.txt
 
       - name: Create or update GitHub Release
         uses: softprops/action-gh-release@v2
@@ -114,5 +116,5 @@ jobs:
           name: Agni Lekh v${{ needs.ci.outputs.version }}
           generate_release_notes: true
           files: |
-            ../agni-lekh_*.deb
-            ../SHA256SUMS.txt
+            dist/agni-lekh_*.deb
+            dist/SHA256SUMS.txt
