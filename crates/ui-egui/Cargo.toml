@@ -24,7 +24,7 @@ craft-html = { workspace = true }
 # Open With… checks that an embedded Office file is the kind its name says (`open_with.rs`).
 craft-xml = { workspace = true }
 craft-zip = { workspace = true }
-craft-fonts-build = { git = "https://github.com/storytold/craft-libs", rev = "c09cc994ba803972cbf7ae7f0c911035a6f43ce4" }
+craft-fonts-build = { git = "https://github.com/agneax/agneax-libs", rev = "d525cf04982a102cd219b437c96f4823b831d436" }
 agnilekh-geom = { workspace = true, features = ["image"] }
 agnilekh-doc = { workspace = true }
 agnilekh-fonts = { workspace = true }
@@ -88,7 +88,7 @@ craft-testkit = { workspace = true }
 craft = { workspace = true, features = ["ui-testing"] }
 
 [build-dependencies]
-craft-fonts-build = { git = "https://github.com/storytold/craft-libs", rev = "c09cc994ba803972cbf7ae7f0c911035a6f43ce4", features = ["subset"] }
+craft-fonts-build = { git = "https://github.com/agneax/agneax-libs", rev = "d525cf04982a102cd219b437c96f4823b831d436", features = ["subset"] }
 serde_json = { workspace = true }
 toml = "1"
 
