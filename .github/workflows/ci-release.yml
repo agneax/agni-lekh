@@ -51,7 +51,7 @@ jobs:
             pkg-config libxkbcommon-dev libxkbcommon-x11-dev \
             libwayland-dev libx11-dev libxi-dev libxrandr-dev libxcursor-dev \
             libfontconfig1-dev libfreetype-dev libssl-dev libasound2-dev \
-            libdbus-1-dev libclang-dev
+            libdbus-1-dev libclang-dev fonts-thai-tlwg fonts-dejavu-core
 
       - name: Check crate layering
         run: cargo xtask layers
@@ -90,7 +90,7 @@ jobs:
             pkg-config libxkbcommon-dev libxkbcommon-x11-dev \
             libwayland-dev libx11-dev libxi-dev libxrandr-dev libxcursor-dev \
             libfontconfig1-dev libfreetype-dev libssl-dev libasound2-dev \
-            libdbus-1-dev libclang-dev dpkg
+            libdbus-1-dev libclang-dev fonts-thai-tlwg fonts-dejavu-core dpkg
 
       - name: Build native .deb package
         run: |
