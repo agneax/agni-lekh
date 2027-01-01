@@ -310,22 +310,43 @@ fn paint_window_header(ui: &mut egui::Ui, title: &str, is_fullscreen: bool, is_m
         text_color,
     );
 
-    paint_caption_btn(ui, min_rect, "win_min", false, |p, r, c| {
-        let y = r.center().y + 2.0;
-        p.line_segment([egui::pos2(r.center().x - 5.0, y), egui::pos2(r.center().x + 5.0, y)], egui::Stroke::new(1.4, c));
-    }, || ui.ctx().send_viewport_cmd(egui::ViewportCommand::Minimized(true)));
+    paint_caption_btn(
+        ui,
+        min_rect,
+        "win_min",
+        false,
+        egui::ViewportCommand::Minimized(true),
+        |p, r, c| {
+            let y = r.center().y + 2.0;
+            p.line_segment([egui::pos2(r.center().x - 5.0, y), egui::pos2(r.center().x + 5.0, y)], egui::Stroke::new(1.4, c));
+        },
+    );
 
-    paint_caption_btn(ui, max_rect, "win_max", false, |p, r, c| {
-        let sq = egui::Rect::from_center_size(r.center(), egui::vec2(9.0, 9.0));
-        p.rect_stroke(sq, egui::CornerRadius::same(1), egui::Stroke::new(1.3, c), egui::StrokeKind::Inside);
-    }, || ui.ctx().send_viewport_cmd(egui::ViewportCommand::Maximized(!is_maximized)));
+    paint_caption_btn(
+        ui,
+        max_rect,
+        "win_max",
+        false,
+        egui::ViewportCommand::Maximized(!is_maximized),
+        |p, r, c| {
+            let sq = egui::Rect::from_center_size(r.center(), egui::vec2(9.0, 9.0));
+            p.rect_stroke(sq, egui::CornerRadius::same(1), egui::Stroke::new(1.3, c), egui::StrokeKind::Inside);
+        },
+    );
 
-    paint_caption_btn(ui, close_rect, "win_close", true, |p, r, c| {
-        let d = 4.5;
-        let center = r.center();
-        p.line_segment([egui::pos2(center.x - d, center.y - d), egui::pos2(center.x + d, center.y + d)], egui::Stroke::new(1.4, c));
-        p.line_segment([egui::pos2(center.x + d, center.y - d), egui::pos2(center.x - d, center.y + d)], egui::Stroke::new(1.4, c));
-    }, || ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close));
+    paint_caption_btn(
+        ui,
+        close_rect,
+        "win_close",
+        true,
+        egui::ViewportCommand::Close,
+        |p, r, c| {
+            let d = 4.5;
+            let center = r.center();
+            p.line_segment([egui::pos2(center.x - d, center.y - d), egui::pos2(center.x + d, center.y + d)], egui::Stroke::new(1.4, c));
+            p.line_segment([egui::pos2(center.x + d, center.y - d), egui::pos2(center.x - d, center.y + d)], egui::Stroke::new(1.4, c));
+        },
+    );
 }
 
 fn paint_caption_btn(
@@ -333,8 +354,8 @@ fn paint_caption_btn(
     rect: egui::Rect,
     id: &str,
     is_close: bool,
+    cmd: egui::ViewportCommand,
     draw_glyph: impl FnOnce(&egui::Painter, egui::Rect, egui::Color32),
-    on_click: impl FnOnce(),
 ) {
     let resp = ui.interact(rect, ui.id().with(id), egui::Sense::click());
     if resp.hovered() {
@@ -348,7 +369,7 @@ fn paint_caption_btn(
     let fg = if resp.hovered() && is_close { egui::Color32::WHITE } else { ui.visuals().text_color() };
     draw_glyph(ui.painter(), rect, fg);
     if resp.clicked() {
-        on_click();
+        ui.ctx().send_viewport_cmd(cmd);
     }
 }
 
