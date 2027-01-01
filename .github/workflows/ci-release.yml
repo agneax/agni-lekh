@@ -24,6 +24,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Configure Git auth for agneax dependencies
+        env:
+          GH_DEPS_TOKEN: ${{ secrets.GH_DEPS_TOKEN }}
+        run: |
+          if [ -n "$GH_DEPS_TOKEN" ]; then
+            git config --global url."https://x-access-token:${GH_DEPS_TOKEN}@github.com/".insteadOf "https://github.com/"
+          fi
+
       - name: Read version from Cargo.toml
         id: meta
         run: |
@@ -60,6 +68,14 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+
+      - name: Configure Git auth for agneax dependencies
+        env:
+          GH_DEPS_TOKEN: ${{ secrets.GH_DEPS_TOKEN }}
+        run: |
+          if [ -n "$GH_DEPS_TOKEN" ]; then
+            git config --global url."https://x-access-token:${GH_DEPS_TOKEN}@github.com/".insteadOf "https://github.com/"
+          fi
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
